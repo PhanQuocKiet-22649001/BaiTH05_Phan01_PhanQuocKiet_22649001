@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+    <main class="container">
+      <h2>New Supplier</h2>
+      <form action="/suppliers" method="POST" class="form">
+        <label>Name <input name="name" value="<%= form.name || '' %>" required></label>
+        <label>Address <input name="address" value="<%= form.address || '' %>"></label>
+        <label>Phone <input name="phone" value="<%= form.phone || '' %>"></label>
+        <% if (errors) { %>
+          <ul class="errors">
+            <% Object.values(errors).forEach(e => { %><li><%= e.message %></li><% }) %>
+          </ul>
+        <% } %>
+        <button class="btn" type="submit">Save</button>
+        <a class="btn" href="/suppliers">Cancel</a>
+        <a class="btn" href="/suppliers">Back</a>
+      </form>
+    </main>
+    <%- include('../partials/footer') %>
+  </body>
+</html>
